@@ -1,0 +1,46 @@
+{% extends "insurance/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Seznam pojištěnců</h2>
+    <a href="{% url 'insured-create' %}" class="btn btn-success">+ Nový pojištěnec</a>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-10">
+        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Hledat podle jména, příjmení, e-mailu nebo města...">
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary">Hledat</button>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Jméno a příjmení</th>
+                <th>E-mail</th>
+                <th>Telefon</th>
+                <th>Město</th>
+                <th class="text-end">Akce</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in insured_list %}
+            <tr>
+                <td><a href="{% url 'insured-detail' person.pk %}" class="fw-semibold text-decoration-none">{{ person.first_name }} {{ person.last_name }}</a></td>
+                <td>{{ person.email }}</td>
+                <td>{{ person.phone }}</td>
+                <td>{{ person.city }}</td>
+                <td class="text-end">
+                    <a href="{% url 'insured-update' person.pk %}" class="btn btn-sm btn-outline-warning">Upravit</a>
+                    <a href="{% url 'insured-delete' person.pk %}" class="btn btn-sm btn-outline-danger">Smazat</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center py-4 text-muted">Žádní pojištěnci nebyli nalezeni.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "insurance/base.html" %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h3>{{ person.first_name }} {{ person.last_name }}</h3>
+            <div>
+                <a href="{% url 'insured-update' person.pk %}" class="btn btn-warning btn-sm">Upravit profil</a>
+                <a href="{% url 'insured-delete' person.pk %}" class="btn btn-danger btn-sm">Smazat</a>
+            </div>
+        </div>
+        <hr>
+        <p class="mb-1"><strong>E-mail:</strong> {{ person.email }} | <strong>Telefon:</strong> {{ person.phone }}</p>
+        <p class="mb-0"><strong>Adresa:</strong> {{ person.street }}, {{ person.zip_code }} {{ person.city }}</p>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Sjednaná pojištění</h4>
+    <a href="{% url 'insurance-create' person.pk %}" class="btn btn-primary btn-sm">+ Přidat pojištění</a>
+</div>
+
+<div class="card shadow-sm">
+    <table class="table mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Typ pojištění</th>
+                <th>Předmět</th>
+                <th>Částka</th>
+                <th>Platnost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ins in person.insurances.all %}
+            <tr>
+                <td>{{ ins.get_insurance_type_display }}</td>
+                <td>{{ ins.subject }}</td>
+                <td>{{ ins.amount }} Kč</td>
+                <td>{{ ins.valid_from }} – {{ ins.valid_to }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" class="text-center py-3 text-muted">Tento pojištěnec zatím nemá žádné pojištění.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

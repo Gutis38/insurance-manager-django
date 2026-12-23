@@ -1,0 +1,14 @@
+{% extends "insurance/base.html" %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+        <h3 class="mb-3">{% if object %}Upravit záznam{% else %}Nový záznam{% endif %}</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Uložit</button>
+            <a href="javascript:history.back()" class="btn btn-secondary">Zrušit</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
